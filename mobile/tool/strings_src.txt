@@ -1,0 +1,410 @@
+nav_home|Trang chủ|Home
+nav_map|Bản đồ|Map
+nav_post|Đăng bài|Post
+nav_feed|Bảng tin|Feed
+nav_me|Cá nhân|Me
+ok_action|Đồng ý|OK
+cancel_action|Hủy|Cancel
+retry_action|Thử lại|Retry
+skip_action|Bỏ qua|Skip
+continue_action|Tiếp tục →|Continue →
+start_action|Bắt đầu|Get started
+confirm_action|Xác nhận|Confirm
+later_action|Để sau|Later
+send_action|Gửi|Send
+save_action|Lưu|Save
+login_action|Đăng nhập|Sign in
+logout_action|Đăng xuất|Sign out
+logout_session|Đăng xuất phiên này|Sign out of this session
+search_action|Tìm|Search
+apply_action|Áp dụng|Apply
+reset_action|Đặt lại|Reset
+reply_action|Phản hồi|Reply
+report_action|Báo cáo|Report
+view_place|Xem cơ sở|View place
+saved_done|Đã lưu|Saved
+err_generic|Có lỗi xảy ra, hãy thử lại|Something went wrong, please try again
+splash_tagline|Trải nghiệm thật, lựa chọn tự tin.|Real experiences, confident choices.
+splash_tap|Chạm để bắt đầu →|Tap to start →
+startup_failed|Không tải được dữ liệu|Could not load data
+intro_title_0|Khám phá những nơi\nđáng ghé quanh bạn|Discover places\nworth visiting nearby
+intro_title_1|Hiểu điều gì\nđã được xác thực|Know what has\nbeen verified
+intro_title_2|Chia sẻ trải nghiệm\ncủa riêng bạn|Share your own\nexperience
+intro_desc_0|Từ hàng phở đầu ngõ đến gara gần nhà, tìm trên bản đồ và xem giá trước khi đi.|From the corner pho stall to the garage nearby: find it on the map and check prices before you go.
+intro_desc_1|Xem ai đã định danh và đánh giá nào có bằng chứng mua hàng.|See who is identified and which reviews have proof of purchase.
+intro_desc_2|Gắn địa điểm, chấm điểm từng tiêu chí và cập nhật cảm nhận sau khi sử dụng.|Tag a place, rate each criterion and update your view after using it.
+welcome_title|Chào bạn!|Hello!
+welcome_desc|Đăng nhập để viết đánh giá và lưu những nơi bạn yêu thích.|Sign in to write reviews and save the places you love.
+login_by_phone|Đăng nhập bằng điện thoại|Sign in with phone
+continue_guest|Tiếp tục với tư cách khách|Continue as guest
+demo_notice|Bản thử nghiệm · Chỉ dùng thông tin mẫu|Demo build · Sample data only
+login_title|Đăng nhập thử|Demo sign in
+login_desc|Dùng số mẫu 09•• ••• 128 để trải nghiệm. Đăng nhập để đăng bài, lưu và phản ánh.|Use the sample number 09•• ••• 128. Sign in to post, save and report.
+phone_title|Số điện thoại|Phone number
+phone_desc|Dùng số mẫu để nhận OTP giả lập.|Use the sample number to get a simulated OTP.
+get_otp|Nhận mã OTP|Get OTP
+err_phone|Số điện thoại chưa đúng|Invalid phone number
+phone_confirm|Gửi mã đến %1$s?|Send code to %1$s?
+change_number|Đổi số|Change number
+otp_title|Nhập mã xác nhận|Enter the code
+otp_desc|Mã dùng thử là %1$s|The demo code is %1$s
+otp_left|Mã còn hiệu lực %1$s giây|Code expires in %1$s seconds
+resend_code|Gửi lại mã|Resend code
+otp_resent|Mã mới là %1$s|Your new code is %1$s
+otp_resend_limit|Đã hết lượt gửi lại|Resend limit reached
+otp_wrong|Mã chưa đúng|Wrong code
+otp_expired|Mã đã hết hạn, hãy gửi lại|Code expired, please resend
+otp_locked|Nhập sai quá nhiều lần|Too many attempts
+profile_title|Tạo hồ sơ|Create profile
+profile_name|Tên hiển thị|Display name
+terms_title|Điều khoản sử dụng|Terms of use
+terms_body|Chỉ đăng trải nghiệm thật. Số điện thoại không hiển thị công khai. Bài vi phạm có thể bị ẩn để rà soát.|Post real experiences only. Your phone number is never public. Violating posts may be hidden for review.
+terms_agree|Tôi đồng ý với điều khoản|I accept the terms
+err_profile|Nhập tên và đồng ý điều khoản|Enter a name and accept the terms
+err_name_empty|Nhập tên hiển thị|Enter a display name
+location_title|Tìm quanh bạn|Find nearby
+location_desc|Thử định vị hoặc chọn Tây Mỗ. Ứng dụng dùng bản đồ mẫu và không truy cập GPS thật.|Use the sample location or choose Tây Mỗ. The app uses a sample map and never reads real GPS.
+use_demo_location|Dùng vị trí mẫu|Use sample location
+choose_tay_mo|Chọn Tây Mỗ, Hà Nội|Choose Tây Mỗ, Hanoi
+default_location|Tây Mỗ, Hà Nội|Tây Mỗ, Hanoi
+location_manual|Hoặc nhập phường, địa chỉ|Or type a ward or address
+use_this_address|Dùng địa chỉ này|Use this address
+err_address|Nhập phường hoặc địa chỉ|Enter a ward or address
+current_location|Vị trí hiện tại|Current location
+search_hint|Tìm địa điểm, món ăn, dịch vụ…|Search places, food, services…
+banner_title|Hôm nay bạn muốn đi đâu?|Where do you want to go today?
+banner_button|Hỏi trợ lý →|Ask the assistant →
+tile_cat_0|Ẩm thực|Food
+tile_cat_1|Nông sản|Produce
+tile_cat_2|Sửa chữa|Repair
+tile_cat_3|Làm đẹp|Beauty
+tile_cat_4|Lưu trú|Stay
+tile_cat_5|Thực phẩm|Groceries
+tile_cat_6|Đã lưu|Saved
+tile_cat_7|Tất cả|All
+nearest_title|Gần bạn nhất|Nearest to you
+open_map|Bản đồ →|Map →
+view_feed|Xem bảng tin cộng đồng|View community feed
+map_search_hint|Tìm trên bản đồ|Search the map
+around_you|Quanh bạn|Around you
+filter_title|Bộ lọc|Filters
+ask_ai|Hỏi AI|Ask AI
+search_this_area|Tìm trong khu vực này|Search this area
+result_count|%1$s địa điểm|%1$s places
+sort_distance|Gần nhất|Nearest
+sort_price|Giá thấp|Lowest price
+sort_rating|Đánh giá cao|Top rated
+no_result|Không có kết quả. Thử mở rộng phạm vi hoặc thêm cơ sở.|No results. Try a wider area or add the place.
+active_conditions|Đang áp dụng: %1$s|Active conditions: %1$s
+add_place|Thêm địa điểm|Add a place
+map_illustration|Bản đồ minh họa|Illustrative map
+filter_radius|Bán kính (m)|Radius (m)
+filter_price|Giá tối đa (nghìn đồng)|Max price (thousand VND)
+filter_verified|Có giao dịch xác thực|Has verified transaction
+clear_filter|Xóa lọc|Clear filters
+tag_verified_tx|✓ Có giao dịch xác thực|✓ Verified transaction
+place_new|Mới|New
+add_title|Ghim địa điểm tại Tây Mỗ|Pin a place in Tây Mỗ
+place_name|Tên địa điểm|Place name
+address_label|Địa chỉ|Address
+online_only|Bán online / giao hàng, không công khai địa chỉ nhà|Online / delivery only, home address not public
+item_label|Món hoặc dịch vụ|Item or service
+cost_label|Giá (nghìn đồng)|Price (thousand VND)
+unit_hint|Đơn vị giá: %1$s|Price unit: %1$s
+tap_to_move_pin|Chạm bản đồ để đổi vị trí ghim.|Tap the map to move the pin.
+similar_title|Có cơ sở gần giống|Similar places found
+different_branch|Đây là chi nhánh khác|This is a different branch
+similar_confirm|Kiểm tra gợi ý và xác nhận trước khi gửi|Check the suggestions and confirm first
+err_check_place|Kiểm tra tên, ngành, món và giá|Check name, category, item and price
+err_duplicate_place|Cơ sở này đã tồn tại|This place already exists
+open_hours|Giờ mở: %1$s|Open: %1$s
+online_only_note|Người bán online · không có địa chỉ nhà|Online seller · no home address
+saved_label|Đã lưu|Saved
+save_place|Lưu lại|Save
+write_review|Viết đánh giá|Write a review
+directions|Chỉ đường|Directions
+review_count|%1$s bài|%1$s reviews
+not_enough_data|Chưa đủ dữ liệu|Not enough data
+trust_score_value|%1$s/100 độ tin cậy|%1$s/100 trust
+tag_kyb_checked|✓ Đã đối chiếu đăng ký|✓ Registration checked
+tag_owner_verified|✓ Đã xác minh chủ quán|✓ Owner verified
+tag_owner_unverified|Chưa xác minh chủ cơ sở|Owner not verified
+how_scored|Cách tính|How it is scored
+negotiable|Giá thương lượng|Negotiable
+price_updated|Giá cập nhật ngày %1$s|Price updated %1$s
+sample_summary|Tổng hợp mẫu|Sample summary
+report_service|Phản ánh dịch vụ|Report a service
+compare_action|So sánh|Compare
+route_title|Lộ trình mẫu|Sample route
+route_note|Không dùng để điều hướng thực tế.|Not for real navigation.
+open_maps_app|Mở ứng dụng bản đồ|Open maps app
+err_no_map_app|Máy chưa có ứng dụng bản đồ|No maps app available
+score_title|Cách đọc kết quả|How to read the results
+score_desc|Số sao mô tả chất lượng. Điểm tin cậy mẫu phản ánh dữ liệu, độc lập với giấy tờ của chủ cơ sở.|Stars describe quality. The sample trust score reflects the data, independent of the owner's paperwork.
+score_part_0|Trải nghiệm xác thực 35%|Verified experiences 35%
+score_part_1|Người đánh giá độc lập 20%|Independent reviewers 20%
+score_part_2|Số lượng đánh giá 15%|Number of reviews 15%
+score_part_3|Độ mới 15%|Freshness 15%
+score_part_4|Tính nhất quán 15%|Consistency 15%
+score_source|Nguồn: %1$s bài · tính ngày %2$s|Source: %1$s reviews · computed %2$s
+score_independent|Gói trả phí và xác minh kinh doanh không làm tăng sao hay điểm tin cậy.|Paid plans and business verification never raise stars or trust.
+ai_title|Trợ lý TrustMap|TrustMap assistant
+ai_desc|So sánh theo ngành và ngân sách bằng dữ liệu mẫu.|Compare by category and budget using sample data.
+ai_question|Bạn cần tìm gì?|What are you looking for?
+budget_label|Ngân sách (nghìn đồng)|Budget (thousand VND)
+suggest_action|Gợi ý 3 nơi|Suggest 3 places
+ai_none|Không có nơi nào đáp ứng. Hãy đổi ngân sách hoặc bán kính.|Nothing matches. Try another budget or radius.
+ai_source|Nguồn: %1$s bài đánh giá · %2$s|Source: %1$s reviews · %2$s
+collection_title|Bộ sưu tập|Collection
+collection_name|Tên danh sách|List name
+rename_action|Đổi tên|Rename
+saved_empty|Chưa lưu nơi nào.|Nothing saved yet.
+unsave_action|Bỏ lưu|Remove
+tag_identified|✓ Định danh|✓ Identified
+tag_sponsored|Có tài trợ|Sponsored
+tag_official|Chủ cơ sở|Business owner
+tag_hidden|Bài đang bị ẩn|Hidden post
+edited_label|đã sửa|edited
+proof_none|Chưa xác thực|Unverified
+proof_checkin|Check-in mẫu|Sample check-in
+proof_invoice|Hóa đơn mẫu chờ duyệt|Sample invoice pending
+proof_qr|QR|QR
+proof_transaction|Giao dịch xác thực|Verified transaction
+returning_yes|Sẽ quay lại|Will return
+returning_maybe|Cân nhắc|Might return
+returning_no|Không quay lại|Will not return
+post_box_title|Đăng bài đánh giá|Post a review
+post_need_login|Xác nhận OTP mẫu để đăng bài.|Verify with the demo OTP to post.
+post_title|Chia sẻ trải nghiệm|Share your experience
+product_label|Sản phẩm: %1$s|Product: %1$s
+criterion_price|Giá cả|Price
+criterion_service|Phục vụ|Service
+n_stars|%1$s sao|%1$s stars
+stars_preview|Điểm bài: %1$s ★|Review score: %1$s ★
+photo_label|Ảnh trải nghiệm|Experience photo
+add_photo|Chọn ảnh|Choose photo
+remove_photo|Xóa ảnh|Remove photo
+body_hint|Bạn thích điều gì? Có điểm nào cần cải thiện?|What did you like? What could be better?
+proof_label|Bằng chứng mẫu|Sample proof
+qr_code_label|Mã nếu chọn QR|Code (if QR)
+evidence_private|Chứng từ chỉ dùng đối soát, không công khai. Che số điện thoại, địa chỉ, thông tin thanh toán.|Evidence stays private. Mask phone, address and payment details.
+add_evidence|Đính kèm chứng từ riêng|Attach private evidence
+evidence_attached|Đã đính kèm|Attached
+sponsored_label|Có tài trợ|Sponsored
+post_action|Đăng đánh giá|Post review
+post_done|Đã đăng bài mẫu|Review posted
+err_body_empty|Hãy nhập cảm nhận|Please write something
+err_star_range|Điểm phải từ 1 đến 5|Rating must be 1 to 5
+err_qr_notFound|Không tìm thấy mã|Code not found
+err_qr_wrongStore|Mã thuộc cửa hàng khác|Code belongs to another store
+err_qr_used|Mã đã được sử dụng|Code already used
+err_qr_expired|Mã đã hết hạn|Code expired
+err_need_login|Cần đăng nhập|Please sign in
+err_no_permission|Bạn không có quyền thực hiện|You do not have permission
+no_access_title|Không có quyền truy cập|Access denied
+feed_title|Bảng tin cộng đồng|Community feed
+reviewer_stats|128 trải nghiệm xác thực · Tây Mỗ|128 verified experiences · Tây Mỗ
+following_label|Đang theo dõi|Following
+follow_action|Theo dõi|Follow
+comment_title|Phản hồi %1$s|Reply to %1$s
+comment_label|Bình luận|Comment
+mine_title|Bài đánh giá của tôi|My reviews
+mine_empty|Chưa có bài viết|No reviews yet
+hidden_reason|Lý do: %1$s|Reason: %1$s
+appeal_action|Kháng nghị|Appeal
+edit_review|Cập nhật bài|Update review
+history_action|Lịch sử chỉnh sửa|Edit history
+later_title|Đánh giá lại|Review again
+later_empty|Chưa có bài để cập nhật.|No review to update yet.
+later_question|Sau khi sử dụng, mọi thứ thế nào?|How is it after using it?
+remind_after|Nhắc sau: %1$s|Reminds after: %1$s
+n_days|%1$s ngày|%1$s days
+remind_toggle|Nhắc nhóm ngành này|Remind me for this category
+update_action|Cập nhật|Update
+alerts_title|Thông báo|Notifications
+alert_review_again|Đánh giá lại: %1$s|Review again: %1$s
+alert_hidden|Bài tại %1$s đang bị ẩn|Your review of %1$s is hidden
+alert_case|%1$s · %2$s|%1$s · %2$s
+alert_case_status|Xem trạng thái phản ánh|View report status
+alert_complete_kyc|Hoàn thiện định danh|Complete identity check
+guest_name|Minh Anh|Minh Anh
+guest_mode|Khách|Guest
+signed_in|Đã đăng nhập|Signed in
+kyc_status_none|Chưa định danh|Not identified
+kyc_status_pending|Chờ duyệt|Pending review
+kyc_status_approved|✓ Đã định danh|✓ Identified
+kyc_status_need_more|Cần bổ sung|More info needed
+kyc_status_rejected|Bị từ chối|Rejected
+verify_ekyc|Xác minh eKYC|Verify eKYC
+menu_mine|Bài đánh giá của tôi|My reviews
+menu_scan|Quét QR và mã vạch|Scan QR & barcode
+menu_cases|Phản ánh và khiếu nại|Reports & complaints
+menu_plan|Gói %1$s|%1$s plan
+privacy_title|Quyền riêng tư|Privacy
+menu_biz|Công cụ chủ cơ sở|Business owner tools
+menu_admin|Kiểm duyệt mẫu|Moderation demo
+replay_splash|Xem lại từ Splash|Replay from splash
+privacy_body|Chỉ dùng dữ liệu giả. Dữ liệu lưu trên máy này. Số điện thoại tách khỏi tên công khai. Gỡ ứng dụng để xóa toàn bộ.|Sample data only, stored on this device. Your phone number is separate from your public name. Uninstall to erase everything.
+login_to_verify|Đăng nhập để xác minh|Sign in to verify
+kyc_title|Định danh cá nhân|Personal identification
+kyc_purpose|Chỉ dùng giấy tờ giả lập để kiểm tra danh tính. Hồ sơ công khai chỉ hiện huy hiệu.|Simulated documents only. Your public profile shows just a badge.
+kyc_data|Mục đích: xác minh người viết. Dữ liệu: giấy tờ và khuôn mặt (giả lập). Bên nhận: TrustMap. Lưu: trạng thái hồ sơ. Bạn có thể bỏ qua hoặc rút lại. Phiên bản %1$s.|Purpose: verify the author. Data: ID and face (simulated). Recipient: TrustMap. Stored: status only. You may skip or withdraw. Version %1$s.
+kyc_agree|Đồng ý xác minh mẫu|I agree to the sample verification
+err_need_consent|Cần đồng ý trước khi tiếp tục|Consent is required to continue
+withdraw_kyc|Rút lựa chọn và xóa hồ sơ|Withdraw and delete
+reason_value|Lý do: %1$s|Reason: %1$s
+face_title|Giấy tờ mẫu · 012•••••|Sample ID · 012•••••
+face_ocr|OCR thành công · %1$s|OCR successful · %1$s
+face_note|Mô phỏng, không dùng camera. Nếu mờ hoặc sai, chọn chụp lại.|Simulation, no camera used. Retake if blurry or wrong.
+face_check|Mô phỏng kiểm tra khuôn mặt|Simulate face check
+face_done|Đối chiếu mẫu thành công|Sample match successful
+retake_action|Chụp lại|Retake
+scan_title|Quét mã|Scan
+scan_frame|Đặt mã vào khung · Mô phỏng|Place the code in the frame · Simulated
+scan_box_title|Quét mã mẫu|Sample scan
+scan_box_desc|Chọn một loại mã để xem thông tin liên kết.|Pick a code type to see what it links to.
+scan_barcode|Mã vạch bưởi|Pomelo barcode
+scan_tx_qr|QR giao dịch|Transaction QR
+scan_manual|Hoặc nhập nội dung mã|Or type the code
+check_action|Kiểm tra|Check
+scan_place_note|QR địa điểm chỉ mở trang cơ sở, không chứng minh đã mua hàng.|A place QR only opens the page. It does not prove a purchase.
+post_normal|Đăng thường|Post without proof
+scan_tx|%1$s · đơn %2$s|%1$s · order %2$s
+confirm_tx|Xác nhận đúng và đánh giá|Confirm and review
+scan_open_product|Xem sản phẩm|View product
+scan_type_link|đường dẫn|link
+scan_type_text|văn bản|text
+scan_unknown|Nguồn lạ (%1$s): %2$s\nỨng dụng không tự mở hay cấp quyền.|Unknown source (%1$s): %2$s\nThe app will not open it or grant anything.
+product_note|Lô mẫu B12 · Nguồn gốc do người bán khai báo. Mã vạch chưa chứng minh hàng chính hãng.|Sample lot B12 · Origin declared by the seller. A barcode does not prove authenticity.
+upgrade_title|Nâng cấp · %1$s|Upgrade · %1$s
+plan_user_desc|So sánh nâng cao và theo dõi biến động giá.|Advanced comparison and price tracking.
+plan_business_desc|Quản lý cửa hàng, báo cáo và công cụ chăm sóc khách hàng.|Store management, reports and customer care tools.
+per_month|tháng|month
+per_year|năm|year
+plan_expires|Hiệu lực đến %1$s|Valid until %1$s
+plan_terms|Gia hạn theo chu kỳ, hủy bất kỳ lúc nào. Hỗ trợ trong mục Phản ánh. Giá thử nghiệm.|Renews each cycle, cancel any time. Support via Reports. Trial pricing.
+view_order|Xem đơn mẫu|View sample order
+plan_free_note|Gói Free không cần thanh toán|The Free plan needs no payment
+plan_current_note|Bạn đang dùng gói này|You already have this plan
+cancel_plan|Dừng gia hạn|Stop renewal
+plan_no_renew|Đã dừng gia hạn · quyền lợi giữ đến %1$s|Renewal stopped · access until %1$s
+write_review_detail|Viết review|Write a review
+report_post_ref|Bài #%1$s của %2$s|Post #%1$s by %2$s
+case_post_ref|Bài được phản ánh: #%1$s|Reported post: #%1$s
+pay_title|Xác nhận gói|Confirm plan
+pay_note|Thanh toán giả lập · Không thu tiền.|Simulated payment · No money is charged.
+pay_done|Đã kích hoạt gói mẫu|Sample plan activated
+report_title|Phản ánh · %1$s|Report · %1$s
+reason_label|Lý do|Reason
+reason_service|Dịch vụ|Service
+reason_content|Nội dung bài|Post content
+reason_price|Giá cả|Price
+reason_info|Thông tin sai|Wrong information
+report_hint|Mô tả trải nghiệm mẫu|Describe what happened
+wish_label|Mong muốn xử lý|Desired outcome
+evidence_label|Bằng chứng minh họa|Sample evidence
+evidence_default|Hóa đơn mẫu|Sample invoice
+evidence_mask|Chứng từ là riêng tư. Số điện thoại được che trước khi chia sẻ.|Evidence is private. Phone numbers are masked before sharing.
+send_report|Gửi kiểm duyệt|Send for review
+cases_title|Trung tâm khiếu nại|Complaint center
+cases_empty|Chưa có yêu cầu.|No cases yet.
+create_report|Tạo phản ánh|New report
+forward_to_place|Chuyển cơ sở|Forward to business
+ask_more|Yêu cầu bổ sung|Ask for more
+decide_action|Kết luận|Conclude
+send_to_customer|Gửi khách|Send to customer
+mark_resolved|Đã giải quyết|Resolved
+send_more|Gửi bổ sung|Send more info
+note_hint|Ghi chú / phương án xử lý|Note / proposed solution
+case_parent|Xét lại từ %1$s|Review of %1$s
+case_pendingCheck|Chờ kiểm tra|Pending check
+case_needInfo|Cần bổ sung|Needs info
+case_waitingReply|Chờ phản hồi|Awaiting reply
+case_waitingConfirm|Chờ khách xác nhận|Awaiting customer
+case_resolved|Đã giải quyết|Resolved
+case_decided|Đã xét duyệt|Decided
+case_appealed|Kháng nghị|Appealed
+role_guest|Khách|Guest
+role_member|Khách|Customer
+role_owner|Cửa hàng|Business
+role_admin|Kiểm duyệt|Moderator
+err_case_state|Trạng thái vụ việc không cho phép|Not allowed in this case state
+err_need_reason|Cần nhập lý do hoặc nội dung|A reason or note is required
+err_conflict_interest|Bạn có liên quan nên không được xử lý|You are involved and cannot handle this
+err_already_handled|Hồ sơ đã được xử lý|Already handled
+kyb_status_none|Chưa xác minh|Not verified
+kyb_status_pending|Đang duyệt|Under review
+kyb_status_approved|✓ Đã xác minh|✓ Verified
+kyb_status_need_more|Cần bổ sung|More info needed
+kyb_status_rejected|Bị từ chối|Rejected
+create_tx_qr|Tạo QR giao dịch|Create transaction QR
+biz_stats_title|Tháng này · Số liệu mẫu|This month · Sample data
+biz_stats|1.284 lượt xem · %1$s ★|1,284 views · %1$s ★
+biz_insight|82% muốn mua lại. Khách thường hỏi về thời gian giao hàng.|82% would buy again. Customers often ask about delivery time.
+menu_kyb|Hồ sơ doanh nghiệp · KYB|Business profile · KYB
+menu_products|Sản phẩm và giá|Products and prices
+menu_customer_cases|Khách hàng phản ánh|Customer complaints
+menu_manage_reviews|Quản lý đánh giá|Manage reviews
+leave_demo_role|Thoát vai demo|Leave demo role
+kyb_title|Xác minh cơ sở|Verify business
+kyb_intro|Hồ sơ mẫu · Tây Mỗ · MST 000•••|Sample profile · Tây Mỗ · Tax ID 000•••
+kyb_type|Loại hình|Business type
+kyb_type_household|Hộ kinh doanh|Household business
+kyb_type_company|Doanh nghiệp|Company
+kyb_type_online|Người bán online|Online seller
+kyb_trade_name|Tên giao dịch|Trade name
+kyb_reg_no|Mã số đăng ký (nếu có)|Registration no. (if any)
+kyb_representative|Người đại diện|Representative
+kyb_attach|Đính kèm đăng ký kinh doanh mẫu|Attach sample business registration
+kyb_confirm_rep|Xác nhận đại diện mẫu|Confirm sample representative
+submit_profile|Nộp hồ sơ|Submit
+err_kyb_need_both|Cần đủ hai xác nhận|Both confirmations are required
+edit_title|Cập nhật sản phẩm|Update product
+product_name|Tên|Name
+unit_label|Đơn vị bán|Unit
+price_history|Lịch sử giá|Price history
+err_check_price|Kiểm tra tên, giá và đơn vị|Check name, price and unit
+manage_note|Bạn có thể phản hồi nhưng không sửa sao hay xóa bài của khách.|You can reply but cannot change stars or delete customer reviews.
+qr_title|QR một lần|One-time QR
+qr_amount|Giá trị (đồng)|Amount (VND)
+create_code|Tạo mã mẫu|Create code
+qr_expires|Hết hạn %1$s · dùng một lần|Expires %1$s · single use
+act_as_customer|Đóng vai khách quét mã|Act as the customer
+err_amount|Nhập giá trị lớn hơn 0|Enter an amount above 0
+admin_title|Trung tâm vận hành|Operations center
+admin_counts|%1$s phản ánh · %2$s đánh giá|%1$s reports · %2$s reviews
+handle_disputes|Xử lý tranh chấp|Handle disputes
+approve_action|Duyệt|Approve
+need_more_action|Yêu cầu nộp lại|Ask to resubmit
+reject_action|Từ chối|Reject
+queue_empty|Không có hồ sơ chờ duyệt|No pending profiles
+menu_moderation|Kiểm duyệt nội dung|Content moderation
+menu_category|Thêm ngành và tiêu chí|Categories and criteria
+menu_logs|Nhật ký|Audit log
+category_title|Ngành nghề|Categories
+category_name|Tên ngành|Category name
+category_criterion|Tiêu chí chính|Main criterion
+category_preview|Mẫu bài mới: %1$s, %2$s|New review form: %1$s, %2$s
+add_category|Thêm ngành|Add category
+err_category_fields|Nhập tên ngành và tiêu chí|Enter name and criterion
+err_category_exists|Ngành đã tồn tại|Category already exists
+restore_action|Khôi phục|Restore
+hide_action|Ẩn để rà soát|Hide for review
+logs_empty|Chưa có thao tác|No actions yet
+log_add_place|Thêm địa điểm|Add place
+log_update_price|Đổi giá|Price update
+log_submit_kyb|Nộp hồ sơ KYB|KYB submitted
+log_add_category|Thêm ngành|Add category
+log_create_qr|Tạo QR giao dịch|Create transaction QR
+log_hide_review|Ẩn bài đánh giá|Hide review
+log_restore_review|Khôi phục bài|Restore review
+log_kyc_approved|Duyệt eKYC|eKYC approved
+log_kyc_rejected|Từ chối eKYC|eKYC rejected
+log_kyc_need_more|Yêu cầu nộp lại eKYC|eKYC resubmission
+log_kyb_approved|Duyệt KYB|KYB approved
+log_kyb_rejected|Từ chối KYB|KYB rejected
+log_kyb_need_more|Yêu cầu nộp lại KYB|KYB resubmission
+log_case_pendingCheck|Chờ kiểm tra|Pending check
+log_case_waitingReply|Chuyển chủ cơ sở|Forwarded to business
+log_case_waitingConfirm|Đề xuất xử lý|Resolution proposed
+log_case_resolved|Đóng vụ việc|Case resolved

@@ -1,0 +1,10 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+  errors:
+    # Flutter 3.50 tách Material sang `material_ui`, nhưng GetX và asc_common vẫn dùng
+    # `package:flutter/material.dart`; đổi riêng app sẽ lệch kiểu. Đổi khi base đổi.
+    deprecated_member_use: ignore

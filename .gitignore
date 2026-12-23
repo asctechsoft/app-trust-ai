@@ -6,3 +6,7 @@ build_auth.json
 *.keystore
 .env
 build_run.log
+
+# Ban build
+*.apk
+*.aab
