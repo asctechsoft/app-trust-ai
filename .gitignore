@@ -1,0 +1,8 @@
+google-services*.json
+key.properties
+build_secrets.json
+build_auth.json
+*.jks
+*.keystore
+.env
+build_run.log
