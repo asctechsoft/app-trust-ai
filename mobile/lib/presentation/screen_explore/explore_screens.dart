@@ -243,7 +243,7 @@ class _MapScreenState extends State<MapScreen> {
               Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Text('no_result'.tr)),
               Muted('active_conditions'.trParams({'args1': _conditions(f)})),
             ],
-            WideButton('＋ ${'add_place'.tr}', primary: false, onTap: () => Get.toNamed(RouteName.add)),
+            ActionButton('＋ ${'add_place'.tr}', primary: false, onTap: () => Get.toNamed(RouteName.add)),
           ]);
         }),
       ]);
@@ -279,10 +279,11 @@ class _FilterScreenState extends State<FilterScreen> {
   @override
   Widget build(BuildContext context) => AppPage(children: [
         Box(title: 'filter_title'.tr, children: [
-          Field('filter_radius'.tr, _radius, number: true),
-          Field('filter_price'.tr, _price, number: true),
+          Field('filter_radius'.tr, _radius, number: true, hint: '99999'),
+          Field('filter_price'.tr, _price, number: true, hint: '99999'),
           Check('filter_verified'.tr, value: _verified, onChanged: (v) => setState(() => _verified = v)),
-          WideButton('apply_action'.tr, onTap: () {
+          Wrap(spacing: 8, children: [
+ActionButton('apply_action'.tr, onTap: () {
             _c.filter.value = _c.filter.value.copyWith(
               radius: () => int.tryParse(_radius.text.trim()),
               maxPrice: () => int.tryParse(_price.text.trim()),
@@ -290,10 +291,11 @@ class _FilterScreenState extends State<FilterScreen> {
             );
             jump(RouteName.map);
           }),
-          WideButton('clear_filter'.tr, primary: false, onTap: () {
+          ActionButton('clear_filter'.tr, primary: false, onTap: () {
             _c.reset();
             jump(RouteName.map);
           }),
+]),
         ]),
       ]);
 }
@@ -344,10 +346,10 @@ class _AddPlaceScreenState extends State<AddPlaceScreen> {
     final similar = similarPlaces(_c.places, _name.text, _address.text);
     return AppPage(children: [
       Box(title: 'add_title'.tr, children: [
+        Padding(padding: const EdgeInsets.only(bottom: 5), child: Text('place_name'.tr)),
         TextField(
           key: const Key('newName'),
           controller: _name,
-          decoration: InputDecoration(labelText: 'place_name'.tr),
           onChanged: (_) => setState(() => _confirmedDifferent = false),
         ),
         const SizedBox(height: 12),
@@ -371,11 +373,11 @@ class _AddPlaceScreenState extends State<AddPlaceScreen> {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12),
                 gradient: const LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment(-.72, -.45),
+                  begin: Alignment.bottomLeft,
+                  end: Alignment(-.83, .59),
                   tileMode: TileMode.repeated,
                   colors: [Color(0xFFE1EDDF), Color(0xFFE1EDDF), Colors.white, Colors.white],
-                  stops: [0, .82, .82, 1],
+                  stops: [0, .83, .83, 1],
                 ),
               ),
               child: Stack(children: [
@@ -390,7 +392,7 @@ class _AddPlaceScreenState extends State<AddPlaceScreen> {
           for (final p in similar.take(3)) PlaceCard(p),
           Check('different_branch'.tr, value: _confirmedDifferent, onChanged: (v) => setState(() => _confirmedDifferent = v)),
         ],
-        WideButton('add_place'.tr, onTap: similar.isNotEmpty && !_confirmedDifferent ? () => toast('similar_confirm'.tr) : _submit),
+        ActionButton('add_place'.tr, onTap: similar.isNotEmpty && !_confirmedDifferent ? () => toast('similar_confirm'.tr) : _submit),
       ]),
     ]);
   }
@@ -420,7 +422,7 @@ class _DetailScreenState extends State<DetailScreen> {
             alignment: Alignment.center,
             decoration: BoxDecoration(color: Color(p.color), borderRadius: BorderRadius.circular(20)),
             child: p.id == 1
-                ? const SizedBox.expand(child: FittedBox(fit: BoxFit.cover, clipBehavior: Clip.hardEdge, child: SizedBox(width: 360, child: Art(0))))
+                ? const SizedBox.expand(child: FittedBox(fit: BoxFit.cover, alignment: Alignment(0, .65), clipBehavior: Clip.hardEdge, child: SizedBox(width: 360, child: Art(0))))
                 : Text(p.icon, style: const TextStyle(fontSize: 80)),
           ),
           const SizedBox(height: 10),
@@ -444,13 +446,10 @@ class _DetailScreenState extends State<DetailScreen> {
             title: '★ ${p.rating == null ? '${'place_new'.tr} · ${'review_count'.trParams({'args1': '${p.ratingCount}'})}' : '${Fmt.stars(p.rating!)} (${p.ratingCount})'} · '
                 '${p.trust == null ? 'not_enough_data'.tr : 'trust_score_value'.trParams({'args1': '${p.trust}'})}',
             children: [
-              if (p.kybStatus == 'approved')
-                Tag('tag_kyb_checked'.tr)
-              else if (p.ownerVerified)
-                Tag('tag_owner_verified'.tr)
-              else
-                Tag('tag_owner_unverified'.tr),
-              PlainButton('how_scored'.tr, onTap: () => Get.toNamed(RouteName.score, arguments: p.id)),
+              Wrap(spacing: 8, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                Tag(p.kybStatus == 'approved' ? 'tag_kyb_checked'.tr : p.ownerVerified ? 'tag_owner_verified'.tr : 'tag_owner_unverified'.tr),
+                SmallButton('how_scored'.tr, onTap: () => Get.toNamed(RouteName.score, arguments: p.id)),
+              ]),
               const Divider(),
               Text('${p.item} · ${Fmt.money(p.price * 1000)}/${p.unit}${p.negotiable ? ' · ${'negotiable'.tr}' : ''}',
                   style: const TextStyle(fontWeight: FontWeight.w700)),
@@ -482,7 +481,7 @@ class RouteScreen extends StatelessWidget {
         Text('${AppConfig.region} → ${p.name} · ${Fmt.number(p.distance)} m'),
         const SizedBox(height: 6),
         Muted('route_note'.tr),
-        WideButton('open_maps_app'.tr, onTap: () async {
+        ActionButton('open_maps_app'.tr, onTap: () async {
           if (!await MapLauncher.open(p.name)) toast('err_no_map_app'.tr);
         }),
       ]),
@@ -545,7 +544,7 @@ class _AiScreenState extends State<AiScreen> {
               items: {0: 'tile_cat_7'.tr, for (final c in _c.categories) c.id: '${c.name} (${c.unit})'},
               onChanged: (v) => setState(() => _sector = v))),
           Field('budget_label'.tr, _budget, number: true),
-          WideButton('suggest_action'.tr, onTap: _suggest),
+          ActionButton('suggest_action'.tr, onTap: _suggest),
           if (_results != null && _results!.isEmpty) Padding(padding: const EdgeInsets.only(top: 10), child: Text('ai_none'.tr)),
           for (final p in _results ?? const <Place>[]) ...[
             PlaceCard(p),

@@ -24,3 +24,8 @@ Phạm vi review: toàn bộ `mobile/`.
 | Cao | APK release crash khi mở: R8 bỏ constructor `WorkDatabase_Impl` | Thêm keep rule trong `proguard-rules.pro`, đã cài lại và chạy |
 | Thấp | Nhật ký hiện mã hành động thô | Thêm chuỗi `log_*` |
 | Thấp | Ảnh đầu trang chi tiết, nền ô ghim lệch bản mẫu | Đã sửa |
+
+## Vòng so hình 41 màn (ảnh app cạnh ảnh bản mẫu)
+Đã sửa: tiêu đề giữa thanh trên, thứ tự màn giới thiệu, nút nhỏ nằm trong dòng, nút "Cách tính", khung nét đứt,
+nhãn và sọc ô ghim, tiêu đề thừa ở 4 màn, hai khối eKYC/KYB ở trung tâm vận hành, ảnh đầu trang chi tiết.
+Khác biệt giữ lại: xem `input/02-architecture-blueprint.md`.

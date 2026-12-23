@@ -3,7 +3,7 @@
 | # | Tiêu chí | Đạt? |
 |---|---|---|
 | 1 | `flutter analyze` sạch | ☑ |
-| 2 | `flutter test` pass | ☑ 40/40 |
+| 2 | `flutter test` pass | ☑ 41/41 |
 | 3 | `check_strings.py` sạch | ☑ (chỉ vi, en được dịch) |
 | 4 | Không có secret trong diff | ☑ |
 | 5 | AC có test hoặc ghi chú | ☑ phần chưa làm ghi ở `input/01` |

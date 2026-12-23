@@ -11,6 +11,6 @@ chọn ảnh và đăng bài, mở lại app còn dữ liệu, "Mở ứng dụn
 - Điện thoại thật (mới chỉ máy ảo x86_64).
 - Dữ liệu Firebase Analytics / Crashlytics có lên console hay không.
 - TC-15: mạng yếu, ngoại tuyến.
-- So hình từng màn làm bằng mắt, không so pixel; không phải màn nào cũng chụp trên máy (còn lại do ma trận widget test).
+- So hình 41 màn bằng mắt (ảnh render từ widget test cạnh ảnh bản mẫu), không so pixel.
 - 14 ngôn ngữ ngoài vi/en đang là bản tiếng Anh.
 - Flavor product chưa build.

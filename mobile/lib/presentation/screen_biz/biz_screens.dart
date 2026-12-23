@@ -111,7 +111,7 @@ class _KybScreenState extends State<KybScreen> {
                 Field('kyb_representative'.tr, _rep),
                 Check('kyb_attach'.tr, value: _paper, onChanged: (v) => setState(() => _paper = v)),
                 Check('kyb_confirm_rep'.tr, value: _owner, onChanged: (v) => setState(() => _owner = v)),
-                WideButton('submit_profile'.tr, onTap: () => guard(() => _t.submitKyb(
+                ActionButton('submit_profile'.tr, onTap: () => guard(() => _t.submitKyb(
                       '${'kyb_type_$_type'.tr} · ${_name.text} · ${_reg.text} · ${_address.text} · ${_rep.text}',
                       representative: _owner,
                       document: _paper,
@@ -163,7 +163,7 @@ class _EditScreenState extends State<EditScreen> {
             Field('product_name'.tr, _name),
             Field('cost_label'.tr, _cost, number: true),
             Field('unit_label'.tr, _unit),
-            WideButton('save_action'.tr, onTap: () async {
+            ActionButton('save_action'.tr, onTap: () async {
               if (!await guard(() => _t.updatePrice(_name.text, int.tryParse(_cost.text) ?? 0, _unit.text))) return;
               await _load();
               toast('saved_done'.tr);
@@ -186,7 +186,6 @@ class ManageScreen extends StatelessWidget {
   Widget build(BuildContext context) => RoleGate(
         role: Role.owner,
         builder: (context) => AppPage(children: [
-          H1('menu_manage_reviews'.tr),
           Muted('manage_note'.tr),
           const SizedBox(height: 10),
           Obx(() => Column(children: [
@@ -219,7 +218,7 @@ class _QrScreenState extends State<QrScreen> {
         builder: (context) => AppPage(children: [
           Box(title: 'qr_title'.tr, children: [
             Field('qr_amount'.tr, _amount, number: true),
-            WideButton('create_code'.tr, onTap: () async {
+            ActionButton('create_code'.tr, onTap: () async {
               if (!await guard(() => _t.createQr(int.tryParse(_amount.text) ?? 0))) return;
               final tx = await _t.qr.find(_t.lastQr.value);
               if (mounted) setState(() => _tx = tx);
@@ -228,7 +227,7 @@ class _QrScreenState extends State<QrScreen> {
               const SizedBox(height: 12),
               SelectableText('▦ ${_tx!.code} · ${Fmt.money(_tx!.amount)}', key: const Key('qrCode'), style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700)),
               Muted('qr_expires'.trParams({'args1': Fmt.dateTime(_tx!.expiresAt)})),
-              WideButton('act_as_customer'.tr, primary: false, onTap: () async {
+              ActionButton('act_as_customer'.tr, primary: false, onTap: () async {
                 final code = _tx!.code;
                 Get.find<SessionController>().leaveDemoRole();
                 await reloadAll();

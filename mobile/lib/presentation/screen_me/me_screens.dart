@@ -80,7 +80,7 @@ class PrivacyScreen extends StatelessWidget {
   Widget build(BuildContext context) => AppPage(children: [
         Box(title: 'privacy_title'.tr, children: [
           Text('privacy_body'.tr),
-          WideButton('logout_session'.tr, primary: false, onTap: () async {
+          ActionButton('logout_session'.tr, primary: false, onTap: () async {
             await _s.signOut();
             _e.reset();
             await reloadAll();
@@ -104,14 +104,14 @@ class _KycScreenState extends State<KycScreen> {
   Widget build(BuildContext context) => Obx(() {
         final user = _s.user.value;
         if (user == null) {
-          return AppPage(children: [WideButton('login_to_verify'.tr, onTap: () => Get.toNamed(RouteName.login))]);
+          return AppPage(children: [ActionButton('login_to_verify'.tr, primary: false, onTap: () => Get.toNamed(RouteName.login))]);
         }
         return AppPage(children: [
           Box(title: 'kyc_title'.tr, children: [
             if (user.kycStatus == 'pending' || user.kycStatus == 'approved') ...[
               Text('kyc_status_${user.kycStatus}'.tr),
               if (user.kycStatus == 'approved') Tag('tag_identified'.tr),
-              WideButton('withdraw_kyc'.tr, primary: false, onTap: () => guard(_t.withdrawKyc)),
+              ActionButton('withdraw_kyc'.tr, primary: false, onTap: () => guard(_t.withdrawKyc)),
             ] else ...[
               if (user.kycStatus != 'none') ...[
                 Tag('kyc_status_${user.kycStatus}'.tr),
@@ -122,8 +122,10 @@ class _KycScreenState extends State<KycScreen> {
               const SizedBox(height: 6),
               Muted('kyc_data'.trParams({'args1': AppConfig.consentVersion})),
               Check('kyc_agree'.tr, value: _agree, onChanged: (v) => setState(() => _agree = v)),
-              WideButton('continue_action'.tr, onTap: () => _agree ? Get.toNamed(RouteName.face) : toast('err_need_consent'.tr)),
-              WideButton('skip_action'.tr, primary: false, onTap: () => Get.back()),
+              Wrap(spacing: 8, children: [
+ActionButton('continue_action'.tr, onTap: () => _agree ? Get.toNamed(RouteName.face) : toast('err_need_consent'.tr)),
+              ActionButton('skip_action'.tr, primary: false, onTap: () => Get.back()),
+]),
             ],
           ]),
         ]);
@@ -139,31 +141,57 @@ class FaceScreen extends StatelessWidget {
         Box(title: 'face_title'.tr, children: [
           Text('face_ocr'.trParams({'args1': _s.user.value?.name ?? ''})),
           Muted('face_note'.tr),
-          WideButton('face_check'.tr, onTap: () async {
+          Wrap(spacing: 8, children: [
+ActionButton('face_check'.tr, onTap: () async {
             if (!await guard(() => _t.submitKyc(true))) return;
             Get.back();
             toast('face_done'.tr);
           }),
-          WideButton('retake_action'.tr, primary: false, onTap: () => Get.back()),
+          ActionButton('retake_action'.tr, primary: false, onTap: () => Get.back()),
+]),
         ]),
       ]);
 }
 
 class _Frame extends StatelessWidget {
-  const _Frame({required this.child});
+  const _Frame({required this.child, this.color = AppColors.frame});
   final Widget child;
+  final Color color;
 
   @override
-  Widget build(BuildContext context) => Container(
-        margin: const EdgeInsets.only(bottom: 18),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 24),
-        decoration: BoxDecoration(
-          color: AppColors.frame,
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: AppColors.frameBorder, width: 2),
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 18),
+        child: CustomPaint(
+          foregroundPainter: const _DashedBorder(),
+          child: Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 24),
+            decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(22)),
+            child: child,
+          ),
         ),
-        child: child,
       );
+}
+
+class _DashedBorder extends CustomPainter {
+  const _DashedBorder();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = AppColors.frameBorder
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2;
+    final path = Path()..addRRect(RRect.fromRectAndRadius((Offset.zero & size).deflate(1), const Radius.circular(21)));
+    for (final m in path.computeMetrics()) {
+      for (var d = 0.0; d < m.length; d += 9) {
+        canvas.drawPath(m.extractPath(d, d + 6), paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DashedBorder old) => false;
 }
 
 class ScanScreen extends StatefulWidget {
@@ -203,7 +231,7 @@ class _ScanScreenState extends State<ScanScreen> {
         final p = _e.byId(tx.placeId)!;
         result = Column(children: [
           Text('scan_tx'.trParams({'args1': p.name, 'args2': Fmt.money(tx.amount)})),
-          WideButton('confirm_tx'.tr, onTap: () {
+          ActionButton('confirm_tx'.tr, onTap: () {
             final args = {'place': tx.placeId, 'code': tx.code};
             if (!needLogin(returnTo: RouteName.post, args: args)) Get.toNamed(RouteName.post, arguments: args);
           }),
@@ -222,17 +250,14 @@ class _ScanScreenState extends State<ScanScreen> {
   @override
   Widget build(BuildContext context) => AppPage(children: [
         H1('scan_title'.tr),
-        Container(
-          width: double.infinity,
-          padding: const EdgeInsets.symmetric(vertical: 24),
-          decoration: BoxDecoration(color: AppColors.scanBg, borderRadius: BorderRadius.circular(22)),
+        _Frame(
+          color: AppColors.scanBg,
           child: Column(children: [
             const Text('▦', style: TextStyle(fontSize: 94, color: Colors.white, height: 1)),
             const SizedBox(height: 8),
             Text('scan_frame'.tr, style: const TextStyle(color: Colors.white, fontSize: 14)),
           ]),
         ),
-        const SizedBox(height: 16),
         Box(title: 'scan_box_title'.tr, children: [
           Text('scan_box_desc'.tr),
           const SizedBox(height: 8),
@@ -292,7 +317,7 @@ class _PlansScreenState extends State<PlansScreen> {
             const SizedBox(height: 10),
             Pick<String>(value: tier.code, items: {for (final p in plans) p.code: _label(p)}, onChanged: (v) => setState(() => _tier = v)),
             Muted('plan_terms'.tr),
-            WideButton('view_order'.tr, onTap: () async {
+            ActionButton('view_order'.tr, onTap: () async {
               if (needLogin()) return;
               if (tier.price == 0) return toast('plan_free_note'.tr);
               if (tier.code == _t.plan.value) return toast('plan_current_note'.tr);
@@ -302,7 +327,7 @@ class _PlansScreenState extends State<PlansScreen> {
               }
             }),
             if (current.price > 0 && _t.planRenews.value)
-              WideButton('cancel_plan'.tr, primary: false, onTap: () => guard(_t.stopRenewal)),
+              ActionButton('cancel_plan'.tr, primary: false, onTap: () => guard(_t.stopRenewal)),
           ]),
         ]);
       });
@@ -319,7 +344,8 @@ class PayScreen extends StatelessWidget {
         Text(label),
         const SizedBox(height: 8),
         Text('pay_note'.tr),
-        WideButton('confirm_action'.tr, onTap: () async {
+        Wrap(spacing: 8, children: [
+ActionButton('confirm_action'.tr, onTap: () async {
           if (!await guard(() => _t.confirmOrder(id))) return;
           if (_s.role.value == Role.owner) {
             Get.offNamedUntil(RouteName.biz, (r) => r.settings.name != RouteName.plans && r.settings.name != RouteName.pay && r.settings.name != RouteName.biz);
@@ -328,10 +354,11 @@ class PayScreen extends StatelessWidget {
           }
           toast('pay_done'.tr);
         }),
-        WideButton('cancel_action'.tr, primary: false, onTap: () async {
+        ActionButton('cancel_action'.tr, primary: false, onTap: () async {
           await _t.cancelOrder(id);
           Get.back();
         }),
+]),
       ]),
     ]);
   }
@@ -376,7 +403,7 @@ class _ReportScreenState extends State<ReportScreen> {
           Field('wish_label'.tr, _wish),
           Field('evidence_label'.tr, _evidence),
           Muted('evidence_mask'.tr),
-          WideButton('send_report'.tr, onTap: () async {
+          ActionButton('send_report'.tr, onTap: () async {
             if (needLogin()) return;
             final ok = await guard(() => _t.report(
                   placeId: _place.id, reason: _reason, description: _description.text, wish: _wish.text, evidence: _evidence.text, reviewId: _review?.id,
@@ -395,14 +422,22 @@ class CasesScreen extends StatelessWidget {
         H1('cases_title'.tr),
         Obx(() {
           final role = _s.role.value;
-          if (_t.cases.isEmpty) return Text('cases_empty'.tr);
-          return Column(children: [for (final c in _t.cases) _CaseCard(c, role, key: ValueKey('${c.id}-${c.status}'))]);
+          final create = role == Role.member || role == Role.guest
+              ? ActionButton('create_report'.tr, primary: false, onTap: () {
+                  if (!needLogin()) Get.toNamed(RouteName.report);
+                })
+              : const SizedBox.shrink();
+          if (_t.cases.isEmpty) {
+            return Wrap(spacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
+              Padding(padding: const EdgeInsets.only(top: 8), child: Text('cases_empty'.tr)),
+              create,
+            ]);
+          }
+          return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            for (final c in _t.cases) _CaseCard(c, role, key: ValueKey('${c.id}-${c.status}')),
+            create,
+          ]);
         }),
-        Obx(() => _s.role.value == Role.member || _s.role.value == Role.guest
-            ? WideButton('create_report'.tr, onTap: () {
-                if (!needLogin()) Get.toNamed(RouteName.report);
-              })
-            : const SizedBox.shrink()),
       ]);
 }
 

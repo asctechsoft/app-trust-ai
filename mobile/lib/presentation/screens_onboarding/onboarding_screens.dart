@@ -149,36 +149,53 @@ class _IntroScreenState extends State<IntroScreen> {
                         builder: (context, c) => SingleChildScrollView(
                           child: ConstrainedBox(
                             constraints: BoxConstraints(minHeight: c.maxHeight),
-                            child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [
-                              ConstrainedBox(constraints: BoxConstraints(maxHeight: c.maxHeight * .6), child: Art(i)),
-                              const SizedBox(height: 16),
-                              Text('intro_title_$i'.tr, textAlign: TextAlign.center,
-                                  style: const TextStyle(fontSize: 29, height: 1.17, fontWeight: FontWeight.w700, letterSpacing: -1.2)),
-                              const SizedBox(height: 8),
-                              Text('intro_desc_$i'.tr, textAlign: TextAlign.center, style: const TextStyle(fontSize: 16, color: AppColors.muted)),
-                              const SizedBox(height: 12),
-                            ]),
+                            child: IntrinsicHeight(
+                              child: Column(children: [
+                                const Spacer(),
+                                SizedBox(
+                                  height: (c.maxHeight * .5).clamp(0, (c.maxWidth * 302 / 360)).toDouble(),
+                                  child: FittedBox(child: SizedBox(width: 360, child: Art(i))),
+                                ),
+                                const SizedBox(height: 24),
+                                _Dots(_step),
+                                const SizedBox(height: 18),
+                                Text('intro_title_$i'.tr, textAlign: TextAlign.center,
+                                    style: const TextStyle(fontSize: 29, height: 1.17, fontWeight: FontWeight.w700, letterSpacing: -1.2)),
+                                const SizedBox(height: 10),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                                  child: Text('intro_desc_$i'.tr, textAlign: TextAlign.center, style: const TextStyle(fontSize: 16, color: AppColors.muted)),
+                                ),
+                                const Spacer(),
+                              ]),
+                            ),
                           ),
                         ),
                       ),
                   ],
                 ),
               ),
-              Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                for (var i = 0; i < 3; i++)
-                  AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
-                    margin: const EdgeInsets.all(3),
-                    width: i == _step ? 24 : 8,
-                    height: 8,
-                    decoration: BoxDecoration(color: i == _step ? AppColors.orange : AppColors.dot, borderRadius: BorderRadius.circular(10)),
-                  ),
-              ]),
               WideButton(_step == 2 ? 'start_action'.tr : 'continue_action'.tr, onTap: _next),
             ]),
           ),
         ),
       );
+}
+
+class _Dots extends StatelessWidget {
+  const _Dots(this.step);
+  final int step;
+
+  @override
+  Widget build(BuildContext context) => Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        for (var i = 0; i < 3; i++)
+          Container(
+            margin: const EdgeInsets.all(3),
+            width: i == step ? 24 : 8,
+            height: 8,
+            decoration: BoxDecoration(color: i == step ? AppColors.orange : AppColors.dot, borderRadius: BorderRadius.circular(10)),
+          ),
+      ]);
 }
 
 class _Center extends StatelessWidget {
@@ -226,11 +243,13 @@ class LoginScreen extends StatelessWidget {
   Widget build(BuildContext context) => AppPage(nav: false, children: [
         Box(title: 'login_title'.tr, children: [
           Text('login_desc'.tr),
-          WideButton('login_by_phone'.tr, onTap: () => Get.offNamed(RouteName.phone)),
-          WideButton('later_action'.tr, primary: false, onTap: () {
-            _session.rememberTarget(null);
-            Get.back();
-          }),
+          Wrap(spacing: 8, children: [
+            ActionButton('login_by_phone'.tr, onTap: () => Get.offNamed(RouteName.phone)),
+            ActionButton('later_action'.tr, primary: false, onTap: () {
+              _session.rememberTarget(null);
+              Get.back();
+            }),
+          ]),
         ]),
       ]);
 }

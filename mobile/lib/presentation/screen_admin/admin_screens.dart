@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../configs/app_config.dart';
+
 import '../../controller/app_controllers.dart';
 import '../../controller/explore_controller.dart';
 import '../../controller/review_controller.dart';
@@ -38,11 +40,16 @@ class AdminScreen extends StatelessWidget {
                 const SizedBox(height: 10),
                 SmallButton('handle_disputes'.tr, onTap: () => Get.toNamed(RouteName.cases)),
               ])),
-          Obx(() => Column(children: [
-                for (final u in _t.pendingKyc) _queue('eKYC · ${u.name}', (d, reason) => _t.decideKyc(u.id, d, reason)),
-                for (final id in _t.pendingKyb) _queue('KYB · ${_e.byId(id)?.name ?? ''}', (d, reason) => _t.decideKyb(id, d, reason)),
-                if (_t.pendingKyc.isEmpty && _t.pendingKyb.isEmpty) Box(children: [Text('queue_empty'.tr)]),
-              ])),
+          Obx(() {
+            final member = Get.find<SessionController>().user.value;
+            final shop = _e.byId(AppConfig.demoOwnerPlaceId);
+            return Column(children: [
+              for (final u in _t.pendingKyc) _queue('eKYC · ${u.name}', (d, reason) => _t.decideKyc(u.id, d, reason)),
+              if (_t.pendingKyc.isEmpty) Box(title: 'eKYC · ${member?.name ?? 'guest_name'.tr}', children: [Text('kyc_status_${member?.kycStatus ?? 'none'}'.tr)]),
+              for (final id in _t.pendingKyb) _queue('KYB · ${_e.byId(id)?.name ?? ''}', (d, reason) => _t.decideKyb(id, d, reason)),
+              if (_t.pendingKyb.isEmpty) Box(title: 'KYB · ${shop?.name ?? ''}', children: [Text('kyb_status_${shop?.kybStatus ?? 'none'}'.tr)]),
+            ]);
+          }),
           Menu([
             ('menu_moderation'.tr, () => Get.toNamed(RouteName.mod)),
             ('menu_category'.tr, () => Get.toNamed(RouteName.category)),
@@ -91,7 +98,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
               'args1': _criterion.text.isEmpty ? '…' : _criterion.text,
               'args2': '${'criterion_price'.tr}, ${'criterion_service'.tr}',
             })),
-            WideButton('add_category'.tr, onTap: () async {
+            ActionButton('add_category'.tr, onTap: () async {
               if (!await guard(() => _t.addCategory(_name.text, _criterion.text, _unit.text))) return;
               setState(() {
                 _name.clear();
@@ -112,7 +119,6 @@ class ModScreen extends StatelessWidget {
   Widget build(BuildContext context) => RoleGate(
         role: Role.admin,
         builder: (context) => AppPage(children: [
-          H1('menu_moderation'.tr),
           Obx(() => Column(children: [
                 for (final r in _r.all)
                   Box(title: r.author, children: [

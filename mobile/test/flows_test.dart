@@ -183,7 +183,8 @@ void main() {
     await t.tapText('menu_admin');
     await t.tapText('approve_action');
     await t.tapText('approve_action');
-    t.see('queue_empty');
+    t.see('kyc_status_approved');
+    t.see('kyb_status_approved');
     await t.tapText('menu_moderation');
     await t.tapText('hide_action');
     await t.type(find.byType(TextField).last, 'Cần rà soát');
@@ -314,6 +315,16 @@ void main() {
       s.requestOtp(input);
       expect(s.phone, '0900000128');
     }
+  });
+
+  testWidgets('Khách lưu cơ sở -> đăng nhập -> quay lại đúng cơ sở, nút ‹ về trang chủ', (t) async {
+    await boot(t, initial: RouteName.home);
+    await t.tapText('Bếp Nhà Mộc');
+    await t.tapText('♡ ${'save_place'.tr}');
+    await login(t);
+    expect(Get.currentRoute, RouteName.detail);
+    await t.tapText('‹');
+    expect(Get.currentRoute, RouteName.home);
   });
 }
 

@@ -379,7 +379,6 @@
     <string name="approve_action">Approve</string>
     <string name="need_more_action">Ask to resubmit</string>
     <string name="reject_action">Reject</string>
-    <string name="queue_empty">No pending profiles</string>
     <string name="menu_moderation">Content moderation</string>
     <string name="menu_category">Categories and criteria</string>
     <string name="menu_logs">Audit log</string>

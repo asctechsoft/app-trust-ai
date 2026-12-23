@@ -19,3 +19,11 @@ Firebase (`DspFirebaseService`) chạy nền, không chặn.
 - Ghim `mark` trong hình minh họa được thay bằng logo được cung cấp.
 - "Gần bạn nhất" xếp theo khoảng cách thật (bản mẫu lấy 3 cơ sở đầu danh sách).
 - Số điện thoại cho sửa được và có bước tạo hồ sơ cho số mới (theo nghiệp vụ; bản mẫu khóa số mẫu).
+
+## Khác bản mẫu có chủ đích (theo tài liệu nghiệp vụ)
+- Trường thêm: giờ mở, địa chỉ, ngày cập nhật giá, đơn vị giá; hồ sơ KYB (loại hình, mã số, địa chỉ, đại diện);
+  lý do và mong muốn khi phản ánh; đơn vị bán khi thêm ngành; điều kiện gói dịch vụ.
+- Nút thêm: "Chụp lại" / "Bỏ qua" ở eKYC, "Mở ứng dụng bản đồ", nhập nội dung mã, nhập địa chỉ tay, đổi số điện thoại.
+- "Đánh giá lại" và thông báo lấy từ bài của chính người dùng, không dựng mẫu "Gara An Phát".
+- Ô lọc để trống nghĩa là không giới hạn (bản mẫu điền 99999, ở đây là gợi ý mờ).
+- Lối vào đăng nhập mở luồng số điện thoại / OTP thay cho ô OTP rút gọn.

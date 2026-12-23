@@ -377,7 +377,6 @@ handle_disputes|Xử lý tranh chấp|Handle disputes
 approve_action|Duyệt|Approve
 need_more_action|Yêu cầu nộp lại|Ask to resubmit
 reject_action|Từ chối|Reject
-queue_empty|Không có hồ sơ chờ duyệt|No pending profiles
 menu_moderation|Kiểm duyệt nội dung|Content moderation
 menu_category|Thêm ngành và tiêu chí|Categories and criteria
 menu_logs|Nhật ký|Audit log

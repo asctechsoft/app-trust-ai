@@ -379,7 +379,6 @@
     <string name="approve_action">Duyệt</string>
     <string name="need_more_action">Yêu cầu nộp lại</string>
     <string name="reject_action">Từ chối</string>
-    <string name="queue_empty">Không có hồ sơ chờ duyệt</string>
     <string name="menu_moderation">Kiểm duyệt nội dung</string>
     <string name="menu_category">Thêm ngành và tiêu chí</string>
     <string name="menu_logs">Nhật ký</string>

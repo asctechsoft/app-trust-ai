@@ -3,8 +3,8 @@
 | Lệnh | Kết quả |
 |---|---|
 | `flutter analyze` | sạch |
-| `flutter test --flavor dev` | 40/40 pass |
-| `python tool/check_strings.py` | 410 khóa, 16 locale đủ khóa |
+| `flutter test --flavor dev` | 41/41 pass |
+| `python tool/check_strings.py` | 409 khóa, 16 locale đủ khóa |
 | `flutter build apk --flavor dev --release` | thành công (58 MB) |
 
 `test/rules_and_data_test.dart` (luật, repository theo TC), `test/flows_test.dart` (luồng UI),

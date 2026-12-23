@@ -138,9 +138,7 @@ class AppPage extends StatelessWidget {
                   padding: const EdgeInsets.only(bottom: 14),
                   child: Row(children: [
                     SmallButton('‹', onTap: () => Navigator.of(context).canPop() ? Get.back() : jump(RouteName.home)),
-                    const SizedBox(width: 9),
-                    const Text('TrustMap', style: TextStyle(fontWeight: FontWeight.w700)),
-                    const Spacer(),
+                    const Expanded(child: Text('TrustMap', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w700))),
                     PlainButton('⌂', onTap: () => jump(RouteName.home)),
                   ]),
                 ),
@@ -187,6 +185,21 @@ class WideButton extends StatelessWidget {
             child: Text(label, textAlign: TextAlign.center),
           ),
         ),
+      );
+}
+
+/// Nút hành động trong khối nội dung (`button.primary` của bản mẫu): vừa chữ, căn trái.
+class ActionButton extends StatelessWidget {
+  const ActionButton(this.label, {super.key, required this.onTap, this.primary = true});
+  final String label;
+  final VoidCallback? onTap;
+  final bool primary;
+
+  @override
+  Widget build(BuildContext context) => Align(
+        alignment: Alignment.centerLeft,
+        widthFactor: 1,
+        child: Padding(padding: const EdgeInsets.only(top: 8), child: SmallButton(label, primary: primary, onTap: onTap)),
       );
 }
 

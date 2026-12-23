@@ -30,7 +30,7 @@ class PostScreen extends StatelessWidget {
           return AppPage(current: RouteName.post, children: [
             Box(title: 'post_box_title'.tr, children: [
               Text('post_need_login'.tr),
-              WideButton('login_action'.tr, onTap: () {
+              ActionButton('login_action'.tr, primary: false, onTap: () {
                 _s.rememberTarget(RouteName.post, Get.arguments);
                 Get.toNamed(RouteName.login);
               }),
@@ -207,7 +207,7 @@ class _PostFormState extends State<_PostForm> {
           ]),
         ],
         Check('sponsored_label'.tr, value: _sponsored, onChanged: (v) => setState(() => _sponsored = v)),
-        WideButton('post_action'.tr, onTap: _sending ? null : _publish),
+        ActionButton('post_action'.tr, onTap: _sending ? null : _publish),
       ]),
     ]);
   }
@@ -249,7 +249,7 @@ class _CommentScreenState extends State<CommentScreen> {
   Widget build(BuildContext context) => AppPage(children: [
         Box(title: 'comment_title'.trParams({'args1': _review.author}), children: [
           Field('comment_label'.tr, _text),
-          WideButton('send_action'.tr, onTap: () async {
+          ActionButton('send_action'.tr, onTap: () async {
             if (await guard(() => _r.comment(_review.id, _text.text))) Get.back();
           }),
         ]),
@@ -261,10 +261,9 @@ class MineScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AppPage(children: [
-        H1('mine_title'.tr),
         Obx(() {
           if (_r.mine.isEmpty) {
-            return Box(title: 'mine_empty'.tr, children: [WideButton('write_review'.tr, onTap: () => jump(RouteName.post))]);
+            return Box(title: 'mine_empty'.tr, children: [ActionButton('write_review'.tr, primary: false, onTap: () => jump(RouteName.post))]);
           }
           return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             for (final r in _r.mine) ...[
@@ -352,7 +351,7 @@ class _LaterScreenState extends State<LaterScreen> {
       Box(title: 'later_title'.tr, children: [
         if (review == null) ...[
           Text('later_empty'.tr),
-          WideButton('write_review'.tr, onTap: () => jump(RouteName.post)),
+          ActionButton('write_review'.tr, primary: false, onTap: () => jump(RouteName.post)),
         ] else ...[
           Pick<int>(
             value: review.id,
@@ -376,7 +375,7 @@ class _LaterScreenState extends State<LaterScreen> {
                   onChanged: (v) => _r.setReminder(cat, v),
                 )),
           ),
-          WideButton('update_action'.tr, onTap: () async {
+          ActionButton('update_action'.tr, onTap: () async {
             final ok = await guard(() => _r.revise(review.id, s1: _s1, s2: _s2, s3: _s3, body: _text.text));
             if (!ok) return;
             jump(RouteName.feed);
@@ -393,7 +392,6 @@ class AlertsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AppPage(children: [
-        H1('alerts_title'.tr),
         Obx(() {
           final reminders = _r.mine.where((r) => !r.hidden && _r.reminderOn(_e.byId(r.placeId)?.categoryId ?? 0));
           final openCases = Get.find<TrustController>().cases.where((c) => c.status != CaseStatus.resolved.name);
